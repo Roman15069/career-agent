@@ -1,0 +1,16 @@
+{
+  "country": "Canada",
+  "country_aliases": [
+    "CA"
+  ],
+  "utc_offset": null,
+  "currency": "USD",
+  "tax_basis": "gross",
+  "minimum_monthly": 3000,
+  "preferred_monthly": 4000,
+  "strong_monthly": 5000,
+  "priority_days": 7,
+  "max_days": 30,
+  "fx_max_age_days": 7,
+  "verification_max_hours": 48
+}

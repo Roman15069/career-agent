@@ -1,0 +1,8 @@
+{
+  "base_currency": "USD",
+  "date": "2027-01-01",
+  "rates": {
+    "EUR": 1.1
+  },
+  "source": "Fictional illustrative rate; replace with a dated verified reference"
+}
