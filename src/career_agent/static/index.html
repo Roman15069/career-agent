@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Career Agent — Job review workspace</title><style>/*STYLE*/</style></head>
+<body><a class="skip" href="#results">Skip to results</a>
+<div class="shell"><aside><a class="brand" href="#top"><span class="brand-icon">ca</span><span>Career Agent<small>LOCAL RESEARCH WORKSPACE</small></span></a>
+<div class="nav-title">WORKSPACE</div><div class="nav-active">▦ &nbsp; Job discovery <span>01</span></div>
+<div class="nav-title tracks-title">RESEARCH TRACKS</div><nav id="tracks" aria-label="Research track filters"></nav>
+<div class="aside-bottom"><span class="local-dot"></span> Offline report<small>No accounts. No tracking.<br>No automatic applications.</small><span class="version">OPEN SOURCE · v0.1.0</span></div></aside>
+<main id="top"><header><span class="breadcrumb">Workspace <span>/</span> Job discovery</span><span class="private-label">◉ &nbsp; Local & private</span></header>
+<div id="demo-banner" class="demo-banner" hidden><strong>FICTIONAL DEMO</strong><span>Every company, vacancy and evidence item below is invented. These are not job opportunities.</span></div>
+<section class="page-heading"><div><div class="eyebrow">DISCOVER · VERIFY · DECIDE</div><h1>Your next role, with evidence.</h1><p>One place to review opportunities across four research and automation tracks.</p></div><button id="export" class="primary">↓ &nbsp; Export filtered CSV</button></section>
+<div id="profile" class="profile-summary"></div>
+<section class="metrics" aria-label="Result counts"><div><span>ALL OPPORTUNITIES</span><strong id="count-all">0</strong><small>After exact deduplication</small></div><div><span><i class="green"></i> MEETS RECORDED RULES</span><strong id="count-qualified">0</strong><small>Evidence still needs human review</small></div><div><span><i class="amber"></i> NEEDS CLARIFICATION</span><strong id="count-review">0</strong><small>Missing or uncertain information</small></div><div><span><i class="gray"></i> EXCLUDED</span><strong id="count-excluded">0</strong><small>At least one explicit mismatch</small></div></section>
+<section class="toolbar" aria-label="Vacancy filters"><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search titles, companies or descriptions" aria-label="Search jobs"></label><label>Status <select id="status"><option value="all">All decisions</option><option value="qualified">Meets recorded rules</option><option value="review">Needs clarification</option><option value="excluded">Excluded</option></select></label><label>Freshness <select id="freshness"><option value="all">Any date</option><option value="priority">Priority window</option><option value="recent">Within max age</option></select></label><button id="reset" class="quiet">Reset filters</button></section>
+<div class="results-heading"><h2>Opportunity review <span id="visible-count"></span></h2><span>Sorted by transparent rule score</span></div>
+<section id="results" class="jobs" aria-live="polite" aria-label="Job results"></section>
+<div id="empty" class="empty" hidden>No jobs match these filters. Try another track or reset filters.</div>
+<footer><span id="generated"></span><span>Rule-based screening · Not a hiring recommendation</span></footer>
+</main></div>
+<script type="application/json" id="report-data">/*DATA*/</script><script>/*APP*/</script></body></html>
