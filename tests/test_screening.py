@@ -42,6 +42,7 @@ class ScreeningTests(unittest.TestCase):
             ({'salary_min':2500, 'salary_max':5000}, 'salary_range_crosses_floor'),
             ({'salary_min':9000,'salary_max':1000}, 'invalid_salary_range'),
             ({'synthetic':True}, 'synthetic'),
+            ({'description':'Market research with prospecting and phone calls.'}, 'outreach_unclear'),
         ]
         for changes, code in cases:
             with self.subTest(code=code):
@@ -56,6 +57,9 @@ class ScreeningTests(unittest.TestCase):
             ({'salary_min':1000,'salary_max':2000}, 'salary_below_floor'),
             ({'description':'Research competitors. Cold calls are required.'}, 'cold_sales'),
             ({'description':'Research competitors. You must write production code in Python.'}, 'programming_required'),
+            ({'description':'Research competitors. Excellent coding skills required.'}, 'programming_required'),
+            ({'description':'Research AI and design coding tasks for model evaluation.'}, 'programming_required'),
+            ({'description':'Market research with strong Python programming skills for writing tests.'}, 'programming_required'),
             ({'description':'Market research unpaid internship.'}, 'unpaid'),
             ({'description':'Market research. No guaranteed hours.'}, 'no_fixed_guarantee'),
             ({'description':'Market research talent pool for future projects.'}, 'talent_pool'),
