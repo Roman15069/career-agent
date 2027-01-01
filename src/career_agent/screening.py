@@ -21,12 +21,17 @@ def qualify(job, profile, fx, now):
         ('cold_sales', r'cold (?:calls?|calling|outreach|email(?:ing|s)?)|outbound (?:sales|prospecting)|холодн\w*.{0,15}(?:продаж|звон|рассыл)', 'Cold sales or outbound prospecting is required.'),
         ('unpaid', r'unpaid (?:internship|role|position)|без оплаты|неоплачиваем.{0,15}стажиров', 'The position is unpaid.'),
         ('no_fixed_guarantee', r'no guaranteed (?:hours|assignments|work)|(?:hours|ongoing assignments) are not guaranteed', 'A guaranteed fixed income is not offered.'),
-        ('programming_required', r'(?:write|develop|maintain|implement).{0,35}(?:python|javascript|typescript|production code|codebases?|software)|\bwrite code\b|(?:coding|programming).{0,12}(?:is )?(?:required|mandatory)|(?:strong|advanced|expert[- ]level).{0,20}coding skills|писать.{0,15}код|самостоятельн.{0,20}программ|программирован.{0,20}обязател', 'Independent software programming is required.'),
-        ('talent_pool', r'no immediate project|for pooling purposes|talent pool.{0,35}(?:only|future)', 'A talent pool is not a current vacancy.'),
+        ('programming_required', r'(?:write|develop|maintain|implement).{0,35}(?:python|javascript|typescript|production code|codebases?|software)|\bwrite code\b|(?:build|design).{0,50}coding tasks|(?:coding|programming).{0,12}(?:is )?(?:required|mandatory)|(?:strong|excellent|advanced|expert[- ]level).{0,20}coding skills|strong python programming skills for writing|писать.{0,15}код|разрабатыва.{0,35}(?:python|javascript|программ)|самостоятельн.{0,20}программ|программирован.{0,20}обязател|обязател.{0,25}(?:python|javascript)', 'Independent software programming is required.'),
+        ('talent_pool', r'no immediate project|for pooling purposes|talent pool.{0,35}(?:only|future)|application to join the network and be eligible for roles as they arise', 'A talent pool is not a current vacancy.'),
     ]
     for code, pattern, message in patterns:
         found = _nonnegated_match(pattern, text)
         if found: add(code, message, found, True)
+    if not any(r['code'] == 'cold_sales' for r in exclusions) and re.search(r'outreach|prospecting|телефонн.{0,15}продаж', text) and re.search(r'calls?|phone|звон', text):
+        add('outreach_unclear', 'Calling or prospecting is mentioned; check whether cold sales are required.')
+    if re.search(r'hands.on engineering.{0,10}\(30%\)', text) and re.search(r'deep proficiency in python|python required', text):
+        if not any(r['code'] == 'programming_required' for r in exclusions):
+            add('programming_required', 'Hands-on engineering with mandatory Python is required.', reject=True)
     if re.search(r'^(?:digital |growth |performance )?(?:marketing manager|marketing specialist)$', title.lower()):
         add('generic_marketing', 'General marketing is outside the supported roles.', title, True)
     if re.search(r'(?:backend|frontend|full[- ]stack|software) (?:engineer|developer)', title.lower()) and not re.search(r'no[- ]code|low[- ]code', title.lower()):
